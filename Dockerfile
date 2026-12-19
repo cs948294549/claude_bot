@@ -32,7 +32,7 @@ COPY . .
 
 # Claude 禁止 root 使用 --dangerously-skip-permissions，改用非 root 用户运行
 RUN addgroup -S claude && adduser -S claude -G claude \
-    && mkdir -p /app/workspace /app/logs \
+    && mkdir -p /app/claude-home/.claude/skills /app/workspace /app/logs \
     && chown -R claude:claude /app/claude-home /app/workspace /app/logs
 USER claude
 
