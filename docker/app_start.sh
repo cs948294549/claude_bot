@@ -96,6 +96,7 @@ docker run -d \
     -e NODE_ENV=production \
     -v "${LOGS_DIR}:/app/logs" \
     -v "${WORKSPACE_DIR}:/app/workspace" \
+    -v "$(pwd)/skills:/app/claude-home/.claude/skills:ro" \
     -v "$(pwd)/mcp-config.json:/app/mcp-config.json:ro" \
     --restart unless-stopped \
     --health-cmd="node -e \"require('http').get('http://localhost:3000/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})\"" \

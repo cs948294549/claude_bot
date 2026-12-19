@@ -30,10 +30,6 @@ RUN npm install -g @anthropic-ai/claude-code
 # 复制应用代码
 COPY . .
 
-# 将 skills 目录铺到 claude-home，Claude 进程以此为 HOME 加载全局 skills
-RUN mkdir -p /app/claude-home/.claude/skills \
-    && cp -r /app/skills/. /app/claude-home/.claude/skills/
-
 # Claude 禁止 root 使用 --dangerously-skip-permissions，改用非 root 用户运行
 RUN addgroup -S claude && adduser -S claude -G claude \
     && mkdir -p /app/workspace /app/logs \
