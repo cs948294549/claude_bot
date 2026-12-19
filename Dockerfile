@@ -3,6 +3,9 @@ FROM node:20-alpine
 # 设置 Alpine 镜像源（使用阿里云镜像）
 RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
 
+# 设置时区为东八区
+ENV TZ=Asia/Shanghai
+
 # 安装必要的系统依赖（含时区包），一次 apk update 避免重复拉索引
 RUN apk update && apk add --no-cache \
     tzdata \
@@ -31,9 +34,11 @@ COPY . .
 RUN mkdir -p /app/claude-home/.claude/skills \
     && cp -r /app/skills/. /app/claude-home/.claude/skills/
 
-# 创建必要的目录
-RUN mkdir -p /app/workspace \
-    && mkdir -p /app/logs
+# Claude 禁止 root 使用 --dangerously-skip-permissions，改用非 root 用户运行
+RUN addgroup -S claude && adduser -S claude -G claude \
+    && mkdir -p /app/workspace /app/logs \
+    && chown -R claude:claude /app/claude-home /app/workspace /app/logs
+USER claude
 
 # 设置环境变量
 ENV NODE_ENV=production \
