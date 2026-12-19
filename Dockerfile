@@ -8,10 +8,6 @@ RUN apk update && apk add --no-cache \
     tzdata \
     bash \
     curl \
-    git \
-    python3 \
-    make \
-    g++ \
     && ln -snf /usr/share/zoneinfo/$TZ /etc/localtime \
     && echo $TZ > /etc/timezone \
     && rm -rf /var/cache/apk/*
