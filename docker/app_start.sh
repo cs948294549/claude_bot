@@ -70,6 +70,8 @@ echo -e "${YELLOW}创建数据目录...${NC}"
 mkdir -p "${LOGS_DIR}"
 mkdir -p "${WORKSPACE_DIR}"
 mkdir -p "${CONFIG_DIR}"
+# 容器内以非 root 用户（claude）运行，宿主机挂载目录需要对容器用户可写
+chmod 777 "${LOGS_DIR}" "${WORKSPACE_DIR}"
 echo -e "${GREEN}✓${NC} 日志目录: ${LOGS_DIR}"
 echo -e "${GREEN}✓${NC} 工作区目录: ${WORKSPACE_DIR}"
 echo -e "${GREEN}✓${NC} 配置目录: ${CONFIG_DIR}"
@@ -93,7 +95,7 @@ docker run -d \
     --env-file .env \
     -e NODE_ENV=production \
     -v "${LOGS_DIR}:/app/logs" \
-    -v "${WORKSPACE_DIR}:/tmp/claude-workspace" \
+    -v "${WORKSPACE_DIR}:/app/workspace" \
     -v "$(pwd)/mcp-config.json:/app/mcp-config.json:ro" \
     --restart unless-stopped \
     --health-cmd="node -e \"require('http').get('http://localhost:3000/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})\"" \
