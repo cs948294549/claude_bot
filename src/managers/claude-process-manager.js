@@ -49,7 +49,7 @@ class ClaudeProcessManager extends EventEmitter {
         '--print',
         '--output-format=stream-json',
         '--verbose',
-        '--permission-mode=auto'
+        '--dangerously-skip-permissions'
       ];
 
       // 第一次使用 --session-id 创建，后续使用 --resume
@@ -76,7 +76,8 @@ class ClaudeProcessManager extends EventEmitter {
         stdio: ['pipe', 'pipe', 'pipe'],
         env: {
           ...process.env,
-          CLAUDE_API_KEY: this.config.claudeApiKey
+          CLAUDE_API_KEY: this.config.claudeApiKey,
+          HOME: this.config.claudeHomeDir || process.env.HOME
         }
       });
 

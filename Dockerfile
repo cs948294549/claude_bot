@@ -35,6 +35,10 @@ RUN npm install -g @anthropic-ai/claude-code
 # 复制应用代码
 COPY . .
 
+# 将 skills 目录铺到 claude-home，Claude 进程以此为 HOME 加载全局 skills
+RUN mkdir -p /app/claude-home/.claude/skills \
+    && cp -r /app/skills/. /app/claude-home/.claude/skills/
+
 # 创建必要的目录
 RUN mkdir -p /tmp/claude-workspace \
     && mkdir -p /app/logs
@@ -42,7 +46,7 @@ RUN mkdir -p /tmp/claude-workspace \
 # 设置环境变量
 ENV NODE_ENV=production \
     PORT=3000 \
-    WORKSPACE_BASE_PATH=/tmp/claude-workspace
+    WORKSPACE_BASE_PATH=/app/workspace
 
 # 暴露端口
 EXPOSE 3000

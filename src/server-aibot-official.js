@@ -31,7 +31,8 @@ class ClaudeAiBotBridge {
       thinkingMode: this.config.thinkingMode,
       thinkingEffort: this.config.thinkingEffort,
       claudeApiKey: this.config.claudeApiKey,
-      claudeIdleTimeout: this.config.claudeIdleTimeout
+      claudeIdleTimeout: this.config.claudeIdleTimeout,
+      claudeHomeDir: this.config.claudeHomeDir
     });
 
     this.messageAdapter = new MessageAdapter();
@@ -66,7 +67,9 @@ class ClaudeAiBotBridge {
       workspaceBasePath: process.env.WORKSPACE_BASE_PATH || '/tmp/claude-workspace',
 
       allowedUsers: process.env.ALLOWED_USERS?.split(',').map(u => u.trim()) || [],
-      maxMessageLength: parseInt(process.env.MAX_MESSAGE_LENGTH) || 10000
+      maxMessageLength: parseInt(process.env.MAX_MESSAGE_LENGTH) || 10000,
+
+      claudeHomeDir: process.env.CLAUDE_HOME_DIR || '/app/claude-home'
     };
   }
 
