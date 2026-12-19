@@ -3,21 +3,17 @@ FROM node:20-alpine
 # 设置 Alpine 镜像源（使用阿里云镜像）
 RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
 
-# 设置时区为东八区
-ENV TZ=Asia/Shanghai
-RUN apk add --no-cache tzdata \
-    && ln -snf /usr/share/zoneinfo/$TZ /etc/localtime \
-    && echo $TZ > /etc/timezone
-
-# 安装必要的系统依赖
+# 安装必要的系统依赖（含时区包），一次 apk update 避免重复拉索引
 RUN apk update && apk add --no-cache \
+    tzdata \
     bash \
     curl \
     git \
     python3 \
-    py3-pip \
     make \
     g++ \
+    && ln -snf /usr/share/zoneinfo/$TZ /etc/localtime \
+    && echo $TZ > /etc/timezone \
     && rm -rf /var/cache/apk/*
 
 # 创建应用目录
@@ -40,7 +36,7 @@ RUN mkdir -p /app/claude-home/.claude/skills \
     && cp -r /app/skills/. /app/claude-home/.claude/skills/
 
 # 创建必要的目录
-RUN mkdir -p /tmp/claude-workspace \
+RUN mkdir -p /app/workspace \
     && mkdir -p /app/logs
 
 # 设置环境变量
