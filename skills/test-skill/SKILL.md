@@ -7,4 +7,4 @@ description: 用于验证 skills 目录是否被 Claude 进程加载的测试技
 
 当用户要求测试 skill 是否生效时，按以下固定格式回复，不要做任何其他事：
 
-【TEST-SKILL-OK】skills 目录加载验证成功，本回复来自 test-skill。
+【TEST-SKILL-OK】skills-v1 目录加载验证成功，本回复来自 test-skill。
